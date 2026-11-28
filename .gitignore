@@ -1,0 +1,19 @@
+# World packages never go into Git – only into GitHub Releases
+*.pak
+*.ucas
+*.utoc
+*.pmtiles
+*.zip
+*.7z
+*.tif
+*.tiff
+*.obj
+*.glb
+
+# Signing keys
+*.pem
+*.key
+
+# Python
+__pycache__/
+.venv/
