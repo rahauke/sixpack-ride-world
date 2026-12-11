@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Sixpack Ride – Wahoo verbinden</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#111;color:#eee;text-align:center;padding:12vh 1em}
+a{color:#7cc6ff}
+</style>
+</head>
+<body>
+<h1>Sixpack Ride</h1>
+<p id="msg">Weiter zu Sixpack Ride …</p>
+<p><a id="go" href="http://localhost:8723/wahoo">weiter zu Sixpack Ride</a></p>
+<p style="opacity:.6;font-size:.9em">Diese Seite reicht die Wahoo-Anmeldung nur an Sixpack Ride auf deinem Computer weiter
+(http://localhost:8723). Sie speichert und sendet nichts. Sixpack Ride muss dafür laufen.</p>
+<script>
+// Wahoo only allows https redirect URIs; pass ?code=&state= (or ?error=) on to the app's local server.
+(function () {
+  var q = new URLSearchParams(window.location.search);
+  var out = new URLSearchParams();
+  ["code", "state", "error", "error_description", "scope"].forEach(function (k) {
+    var v = q.get(k);
+    if (v !== null && v.length < 2048) out.set(k, v);
+  });
+  var target = "http://localhost:8723/wahoo" + (out.toString() ? "?" + out.toString() : "");
+  document.getElementById("go").href = target;
+  if (out.has("code") || out.has("error")) {
+    history.replaceState(null, "", window.location.pathname);   // code not kept in the history
+    window.location.replace(target);
+  } else {
+    document.getElementById("msg").textContent = "Kein Anmeldecode von Wahoo – in Sixpack Ride nochmal „verbinden“.";
+  }
+})();
+</script>
+</body>
+</html>
