@@ -13,6 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from blocked_content import find_blocked
 from catalog_lib import MAX_ASSET, load_catalog, now_iso, save_catalog, sha256_file, sign, validate
 
 DEFAULT_ATTRIBUTION = {
@@ -52,6 +53,10 @@ def main() -> None:
                      "Split the package (e.g. smaller tiles or chunks).")
         if not all(c.isalnum() or c in "._-" for c in f.name):
             sys.exit(f"File name must only use letters, digits, '.', '_' or '-': {f.name}")
+        blocked = find_blocked(f)
+        if blocked:
+            sys.exit(f"{f.name} contains '{blocked}' - this content is licensed for your own world only and "
+                     "must not be published. Remove it first (extra_munich3d: MODE = 'remove'), cook again.")
 
     if not a.dry_run and shutil.which("gh") is None:
         sys.exit("GitHub CLI 'gh' not found. Install: winget install GitHub.cli, then gh auth login")
