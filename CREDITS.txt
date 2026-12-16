@@ -1,0 +1,51 @@
+SIXPACK RIDE – LIZENZEN & CREDITS / LICENCES & CREDITS                      Stand 16.12.2026
+
+Sixpack Ride und seine Weltpakete nutzen die folgenden Daten und Werke Dritter.
+Sixpack Ride and its world packages use the following third-party data and works.
+
+GEODATEN UND KARTEN / GEODATA AND MAPS
+--------------------------------------
+* Datenquelle: Bayerische Vermessungsverwaltung – www.geodaten.bayern.de
+  Lizenz: Creative Commons Namensnennung 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/deed.de
+  Verwendet: Digitales Geländemodell DGM1, Digitales Oberflächenmodell DOM20, Digitale Orthophotos DOP20,
+  3D-Gebäudemodelle LoD2, DOM-Mesh (3D-Mesh).
+  Verändert: in 3D-Modelle umgewandelt (Gelände, Gebäude, Texturen, Höhen geglättet und an Straßen angepasst).
+  Die Bayerische Vermessungsverwaltung unterstützt oder billigt Sixpack Ride nicht.
+  Es werden keine Daten unter CC BY-ND (z. B. ALKIS-Parzellarkarte) verwendet.
+
+* © OpenStreetMap-Mitwirkende / © OpenStreetMap contributors
+  Lizenz: Open Data Commons Open Database License (ODbL) 1.0 – https://www.openstreetmap.org/copyright
+  Verwendet: Straßen, Wege, Bahnlinien, Landnutzung, Wald, Gebäudeumrisse, Schilder, Laternen, Routen,
+  Kartenkacheln im Fahrbild (tile.openstreetmap.org), Teile über Overture Maps (Stand 2026-11-18).
+  Aus OSM abgeleitete Datenbanken (z. B. das Straßennetz) stehen ebenfalls unter der ODbL.
+
+* Copernicus DEM (Fernsicht, Alpen / distant terrain)
+  Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018
+  provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+* Mapillary-Mitwirkende / Mapillary contributors – CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/deed.de
+  Aus Straßenfotos wurden nur Maße gemessen (Fensterraster von 22 Fassaden am Isartor); es sind keine Bildpixel
+  in der App oder den Weltpaketen enthalten. Bild-IDs: Datei facade_measured.json der Erzeugungs-Pipeline.
+
+3D-MODELLE UND TEXTUREN / 3D MODELS AND TEXTURES
+------------------------------------------------
+* Modelle erstellt mit Meshy (meshy.ai) – CC BY 4.0 – https://creativecommons.org/licenses/by/4.0/deed.de
+  Kapelle St. Anna, Holzstadel (2), Feldkreuz, Marterl, Holzlager, Siloballen. Verändert: skaliert, gedreht, platziert.
+
+* Quixel Megascans und weitere Inhalte über Fab – © Epic Games, Inc. – Fab-Standardlizenz (https://www.fab.com/eula)
+  Pflanzen, Bäume, Gras, Oberflächen. Nur innerhalb von Sixpack Ride nutzbar; Herausziehen und Weiterverwenden
+  der Inhalte aus den Paketen ist nicht erlaubt.
+
+* Poly Haven – CC0 (https://polyhaven.com/license): Boden- und Fassadentexturen.
+
+TECHNIK / TECHNOLOGY
+--------------------
+* Sixpack Ride uses the Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc.
+  in the United States of America and elsewhere.
+  Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
+* MetaHuman © Epic Games, Inc., genutzt unter der Unreal-Engine-Lizenz (Fahrerfigur).
+* Schrift Roboto © Google – Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0), mit der Unreal Engine geliefert.
+
+Alle übrigen Inhalte (Code, Straßen- und Gebäude-Bausätze, Geräusche, Bilder der Menüs) sind eigene Werke von Sixpack Ride.
