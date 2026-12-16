@@ -14,10 +14,14 @@ import sys
 from pathlib import Path
 
 from blocked_content import find_blocked
+CREDITS = Path(__file__).resolve().parent.parent / "CREDITS.txt"   # uploaded into every release next to the packages
+
 from catalog_lib import MAX_ASSET, load_catalog, now_iso, save_catalog, sha256_file, sign, validate
 
 DEFAULT_ATTRIBUTION = {
-    "detail": ["Bayerische Vermessungsverwaltung CC BY 4.0", "OpenStreetMap contributors ODbL"],
+    "detail": ["Bayerische Vermessungsverwaltung CC BY 4.0 (verändert)", "OpenStreetMap contributors ODbL",
+               "Modelle erstellt mit Meshy CC BY 4.0", "Mapillary contributors CC BY-SA 4.0 (measurements only)",
+               "Quixel Megascans via Fab (Fab licence, use inside Sixpack Ride only)"],
     "basis": ["Copernicus DEM GLO-30", "OpenStreetMap contributors ODbL"],
     "map": ["OpenStreetMap contributors ODbL", "Bayerische Vermessungsverwaltung CC BY 4.0"],
     "track": ["OpenStreetMap contributors ODbL"],
@@ -86,6 +90,9 @@ def main() -> None:
     for e in entries:
         print(f"  {e['id']}  {e['size'] / 1024**2:.1f} MB  sha256 {e['sha256'][:16]}...")
 
+    if not CREDITS.is_file():
+        sys.exit(f"{CREDITS} missing - every release must carry the attribution file.")
+
     if a.dry_run:
         print("Dry run - nothing uploaded, catalog unchanged.")
         return
@@ -93,8 +100,9 @@ def main() -> None:
     if gh("release", "view", a.release, "--repo", repo, check=False).returncode != 0:
         print(f"Creating release {a.release} ...")
         gh("release", "create", a.release, "--repo", repo, "--title", a.release,
-           "--notes", "Sixpack Ride world packages. Data attribution: see ATTRIBUTION.md.")
-    for f in files:
+           "--notes", "Sixpack Ride world packages. Licences and attribution: see CREDITS.txt in this release "
+                   "(Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, CC BY 4.0, verändert; © OpenStreetMap-Mitwirkende, ODbL).")
+    for f in files + [CREDITS]:
         print(f"Uploading {f.name} ...")
         r = subprocess.run(["gh", "release", "upload", a.release, str(f), "--repo", repo, "--clobber"])
         if r.returncode != 0:
